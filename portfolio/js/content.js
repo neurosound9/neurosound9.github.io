@@ -129,21 +129,23 @@ const SERVICES = [
   { t: ["Studio design and systems", "Studiodesign und Systeme"], i: [["Recording and control room design", "Planung von Aufnahme- und Regieräumen"], ["Acoustic treatment", "Raumakustik"], ["Room measurements with REW", "Raummessungen mit REW (Room EQ Wizard)"], ["Acoustic simulation with EASE", "Akustiksimulation mit EASE"], ["Signal flow, patching and routing", "Signalfluss, Patching und Routing"], ["Equipment selection and integration", "Geräteauswahl und -integration"], ["Technical documentation and wiring plans", "Technische Dokumentation und Verkabelungspläne"], ["Studio infrastructure and monitoring", "Studioinfrastruktur und Monitoring"]] }
 ];
 
-/* Tracks of the "Selected works" playlist, in playlist order. Update together with links.playlist2. */
+/* Tracks of the "Selected works" playlist, in playlist order. Update together with links.playlist2.
+   id = YouTube video id, views = YouTube views as of TRACKS_DATE. */
+const TRACKS_DATE = "20.12.2026";
 const TRACKS = [
-  { a: "White Ward", t: ["Studio live session", "Studio-Live-Session"], live: 1, len: "20:57" },
-  { a: "MIST TOWER", t: ["Live session", "Live-Session"], live: 1, len: "23:38" },
-  { a: "0%Mercury", t: ["Live session", "Live-Session"], live: 1, len: "13:13" },
-  { a: "True Tough", t: ["Live session", "Live-Session"], live: 1, len: "16:58" },
-  { a: "xDEBUSTERVANDAMx", t: ["Live session", "Live-Session"], live: 1, len: "8:38" },
-  { a: "Meryvo", t: ["Tomorrow`s day", "Tomorrow`s day"], al: "Somniloquy", len: "4:03" },
-  { a: "Meryvo", t: ["Someone in my room", "Someone in my room"], al: "Somniloquy", len: "1:58" },
-  { a: "Пошлая Молли", t: ["Буду твоим пёсиком", "Буду твоим пёсиком"], al: "Грустная девчонка с глазами как у собаки", len: "3:17" },
-  { a: "Пошлая Молли", t: ["Типичная вечеринка с бассейном", "Типичная вечеринка с бассейном"], al: "Грустная девчонка с глазами как у собаки", len: "4:34" },
-  { a: "Meryvo", t: ["Сніг навесні", "Сніг навесні"], al: "Сніг навесні", len: "4:16" },
-  { a: "Елліс", t: ["Місто", "Місто"], al: "Біблія Для Злиднів", len: "3:55" },
-  { a: "DakhTrio", t: ["Тичина: Феномен доби, live session", "Тичина: Феномен доби, Live-Session"], live: 1, len: "23:37" },
-  { a: "Чистий Четвер", t: ["Sung poetry, live session", "Gesungene Poesie, Live-Session"], live: 1, len: "20:55" }
+  { a: "White Ward", t: ["Studio live session", "Studio-Live-Session"], live: 1, len: "20:57", id: "IkkcrzsaPTQ", views: 46053 },
+  { a: "MIST TOWER", t: ["Live session", "Live-Session"], live: 1, len: "23:38", id: "0FqQYhl7WSo", views: 3054 },
+  { a: "0%Mercury", t: ["Live session", "Live-Session"], live: 1, len: "13:13", id: "QiubLjkwUU4", views: 19352 },
+  { a: "True Tough", t: ["Live session", "Live-Session"], live: 1, len: "16:58", id: "1bcNrnj-0SI", views: 24116 },
+  { a: "xDEBUSTERVANDAMx", t: ["Live session", "Live-Session"], live: 1, len: "8:38", id: "RG6pqyhcoY4", views: 8161 },
+  { a: "Meryvo", t: ["Tomorrow`s day", "Tomorrow`s day"], al: "Somniloquy", len: "4:03", id: "wsgoOA47xeU", views: 45 },
+  { a: "Meryvo", t: ["Someone in my room", "Someone in my room"], al: "Somniloquy", len: "1:58", id: "ok0-uaNd7EA", views: 46 },
+  { a: "Пошлая Молли", t: ["Буду твоим пёсиком", "Буду твоим пёсиком"], al: "Грустная девчонка с глазами как у собаки", len: "3:17", id: "fwa0Kg-BZHc", views: 1666507 },
+  { a: "Пошлая Молли", t: ["Типичная вечеринка с бассейном", "Типичная вечеринка с бассейном"], al: "Грустная девчонка с глазами как у собаки", len: "4:34", id: "AREDHy-34No", views: 860496 },
+  { a: "Meryvo", t: ["Сніг навесні", "Сніг навесні"], al: "Сніг навесні", len: "4:16", id: "3Q_WlQZgFhU", views: 680 },
+  { a: "Елліс", t: ["Місто", "Місто"], al: "Біблія Для Злиднів", len: "3:55", id: "chb5Y0AuiWw", views: 1696 },
+  { a: "DakhTrio", t: ["Тичина: Феномен доби, live session", "Тичина: Феномен доби, Live-Session"], live: 1, len: "23:37", id: "vvxR3NawuWQ", views: 6482 },
+  { a: "Чистий Четвер", t: ["Sung poetry, live session", "Gesungene Poesie, Live-Session"], live: 1, len: "20:55", id: "pEpojn4ebmQ", views: 3912 }
 ];
 
 /* Selected work. cover/audio/stream null = placeholder shown. Add new items at the top. */

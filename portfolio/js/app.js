@@ -80,13 +80,20 @@ document.querySelectorAll('header.hero,main>section').forEach(s=>io.observe(s));
 let init='en';try{init=localStorage.getItem('lang')==='de'?'de':'en'}catch(e){}
 setLang(init);route();
 
-/* playlists with embedded players (load on click) */
-(function(){const PL=[{u:S.playlist2,t:['Selected works','Selected works']}];
-$('playlists').innerHTML=PL.map((p,i)=>`<article class="card" style="margin-bottom:14px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><div><h4 style="margin:0 0 4px">${L(p.t)}</h4><p class="note" style="margin:0">${p.u?L(['YouTube Music playlist','YouTube-Music-Playlist']):L(['Link to be added','Link folgt'])}</p></div>`+(p.u?`<div style="display:flex;gap:10px;flex-wrap:wrap">${SITE.embedPlayer?`<button class="btn" type="button" data-i="${i}"><span class="en">Play here</span><span class="de">Hier abspielen</span></button>`:''}<a class="btn" href="${p.u}" target="_blank" rel="noopener"><span class="en">Open in YouTube Music</span><span class="de">In YouTube Music öffnen</span></a></div>`:'')+`</div>`+(typeof TRACKS!=='undefined'&&TRACKS.length?`<ol class="trk">${TRACKS.map(x=>`<li><span><b>${x.a}</b> · ${L(x.t)}${x.al?` <small>(${x.al})</small>`:''}${x.live?` <small>· Rakurs Records Live</small>`:''}</span><span class="note">${x.len}</span></li>`).join('')}</ol>`:'')+`<div class="plp"></div></article>`).join('');
-document.querySelectorAll('#playlists button[data-i]').forEach(b=>b.onclick=()=>{const m=/list=([^&]+)/.exec(PL[b.dataset.i].u);if(!m)return;
-const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/videoseries?list='+m[1];f.title='Playlist';f.loading='lazy';
-f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
-f.style.cssText='width:100%;height:380px;border:1px solid var(--line);border-radius:12px;background:#0b0d10;margin-top:14px';
+/* playlist card with track list; clicking a track (or "Play here") loads the embedded player */
+(function(){const u=S.playlist2;if(!u)return;const lid=(/list=([^&]+)/.exec(u)||[])[1];const T=typeof TRACKS!=='undefined'?TRACKS:[];
+const vw=(n)=>`<span class="en">${n.toLocaleString('en-US')} views</span><span class="de">${n.toLocaleString('de-DE')} Aufrufe</span>`;
+const tot=T.reduce((a,x)=>a+(x.views||0),0);
+$('playlists').innerHTML=`<article class="card"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><div><h4 style="margin:0 0 4px">Selected works</h4><p class="note" style="margin:0">${L(['YouTube Music playlist','YouTube-Music-Playlist'])}${tot?` · ${T.length} tracks · ${vw(tot)}`:''}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap">${SITE.embedPlayer?`<button class="btn" type="button" id="plPlay"><span class="en">Play here</span><span class="de">Hier abspielen</span></button>`:''}<a class="btn" href="${esc(u)}" target="_blank" rel="noopener"><span class="en">Open in YouTube Music</span><span class="de">In YouTube Music öffnen</span></a></div></div><div class="plp"></div>`+
+(T.length?`<ol class="trk">${T.map((x,i)=>`<li><button type="button" data-k="${i}" title="Play"><span class="tn">${i+1}</span><span class="tt"><b>${esc(x.a)}</b> · ${L(x.t)}${x.al?` <small>(${esc(x.al)})</small>`:''}${x.live?' <small>· Rakurs Records Live</small>':''}</span><span class="tv">${x.views?vw(x.views):''}</span><span class="tl">${x.len}</span></button></li>`).join('')}</ol><p class="note" style="margin:10px 0 0">${L(['Views on YouTube as of '+TRACKS_DATE+'. Click a track to play it.','Aufrufe auf YouTube, Stand '+TRACKS_DATE+'. Zum Abspielen auf einen Titel klicken.'])}</p>`:'')+`</article>`;
+const plp=document.querySelector('#playlists .plp');
+const play=(k)=>{const x=T[k];const f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+(x&&x.id?x.id+'?list='+lid+'&autoplay=1':'videoseries?list='+lid);f.title='Selected works';
+f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+f.style.cssText='width:100%;aspect-ratio:16/9;max-height:460px;border:1px solid var(--line);border-radius:12px;background:#0b0d10;margin-top:14px';
 const n=document.createElement('p');n.className='note';n.style.margin='8px 0 0';n.innerHTML='<span class="en">If the player stays empty, use “Open in YouTube Music”.</span><span class="de">Bleibt der Player leer, bitte „In YouTube Music öffnen“ nutzen.</span>';
-b.closest('article').querySelector('.plp').replaceChildren(f,n);b.hidden=true;});})();
+plp.replaceChildren(f,n);document.querySelectorAll('#playlists .trk button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+if(x)f.scrollIntoView({behavior:'smooth',block:'nearest'});};
+const pb=$('plPlay');if(pb)pb.onclick=()=>{play(0);pb.hidden=true;};
+document.querySelectorAll('#playlists .trk button').forEach(b=>b.onclick=()=>{if(!SITE.embedPlayer){const x=T[+b.dataset.k];window.open('https://music.youtube.com/watch?v='+x.id+'&list='+lid,'_blank','noopener');return;}play(+b.dataset.k);if(pb)pb.hidden=true;});})();
 }
