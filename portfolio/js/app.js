@@ -26,6 +26,7 @@ let lang='en',sec='home';
 const metaDesc=document.querySelector('meta[name=description]');
 const applyMeta=()=>{const m=META[lang][sec]||META[lang].home;document.title=m[0];metaDesc.content=m[1];const o=document.querySelector('meta[property="og:title"]');if(o)o.content=m[0]};
 const setLang=(l)=>{lang=l;document.documentElement.classList.toggle('de',l==='de');document.documentElement.lang=l;
+ document.querySelectorAll('[data-torch]').forEach(e=>e.href='../torch/'+(l==='de'?'de/':''));
  $('b-en').setAttribute('aria-pressed',l!=='de');$('b-de').setAttribute('aria-pressed',l==='de');
  try{localStorage.setItem('lang',l)}catch(e){}applyMeta();};
 $('b-en').onclick=()=>setLang('en');$('b-de').onclick=()=>setLang('de');
