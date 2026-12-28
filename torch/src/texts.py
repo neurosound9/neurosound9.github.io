@@ -28,13 +28,10 @@ T = {
 "shotcap": ("Edit window and mixer. Click to open in full size.", "Edit-Fenster und Mixer. Klicken öffnet die volle Größe.", "Окно Edit и микшер. По нажатию откроется полный размер.", "Вікно Edit і мікшер. Натисніть, щоб відкрити повний розмір."),
 
 "t_h": ("Shared, or your own view", "Gemeinsam oder mit eigener Ansicht", "Общий экран или свой", "Спільний екран або свій"),
-"t_p": ("Edits always reach everyone. Whether you also share playback and the view is up to each person: FULL COOP or SOLO VIEW. Try it here: move the faders, press play and switch one side to SOLO VIEW.",
- "Bearbeitungen kommen immer bei allen an. Ob auch Wiedergabe und Ansicht geteilt werden, entscheidet jede Person selbst: FULL COOP oder SOLO VIEW. Hier zum Ausprobieren: Fader bewegen, Wiedergabe starten und eine Seite auf SOLO VIEW stellen.",
- "Правки всегда видны всем. Делить ли ещё воспроизведение и вид, каждый решает сам: FULL COOP или SOLO VIEW. Попробуйте прямо здесь: подвигайте фейдеры, нажмите play и переключите одну сторону на SOLO VIEW.",
- "Правки завжди видно всім. Чи ділити ще відтворення та вигляд, кожен вирішує сам: FULL COOP або SOLO VIEW. Спробуйте просто тут: порухайте фейдери, натисніть play і перемкніть один бік на SOLO VIEW."),
-"you": ("You", "Du", "Вы", "Ви"), "mate": ("Colleague", "Kollege", "Коллега", "Колега"),
-"play": ("Play", "Wiedergabe", "Воспроизвести", "Відтворити"), "stop": ("Stop", "Stopp", "Стоп", "Стоп"), "fader": ("Volume", "Lautstärke", "Громкость", "Гучність"),
-"demo_note": ("A simplified illustration, not the program itself.", "Eine vereinfachte Darstellung, nicht das Programm selbst.", "Это упрощённая иллюстрация, а не сама программа.", "Це спрощена ілюстрація, а не сама програма."),
+"t_p": ("Edits always reach everyone. Whether you also share playback and the view is up to each person. In FULL COOP playback, scrolling, zoom and plugin windows are shared. In SOLO VIEW you have your own screen while the others keep working.",
+ "Bearbeitungen kommen immer bei allen an. Ob auch Wiedergabe und Ansicht geteilt werden, entscheidet jede Person selbst. In FULL COOP sind Wiedergabe, Scrollen, Zoom und Plugin-Fenster gemeinsam. In SOLO VIEW hast du einen eigenen Bildschirm, während die anderen weiterarbeiten.",
+ "Правки всегда видны всем. Делить ли ещё воспроизведение и вид, каждый решает сам. В FULL COOP общие воспроизведение, прокрутка, масштаб и окна плагинов. В SOLO VIEW у вас свой экран, пока остальные работают дальше.",
+ "Правки завжди видно всім. Чи ділити ще відтворення та вигляд, кожен вирішує сам. У FULL COOP спільні відтворення, прокрутка, масштаб і вікна плагінів. У SOLO VIEW у вас власний екран, поки інші працюють далі."),
 
 "c_h": ("From invite to session", "Von der Einladung zur Session", "От приглашения до сессии", "Від запрошення до сесії"),
 "c_p": ("On a local network, open projects appear on the start screen by themselves. Over the internet, one invite is enough. No server of your own, VPN or router setup is needed.",
