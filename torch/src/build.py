@@ -1,7 +1,7 @@
 """Writes torch/index.html (English) and torch/{de,ru,uk}/index.html. Run: python3 torch/src/build.py"""
 import html, pathlib, re, sys
 sys.dont_write_bytecode = True
-from texts import T, F, LANGS, NEW
+from texts import T, F, LANGS, NEW, ACC
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://neurosound9.github.io/torch/"
 REPO = "https://github.com/neurosound9/Torch"
@@ -25,7 +25,6 @@ def page(n):
 <div class="pager"><button type="button" aria-label="{a("prev")}">‹</button><span class="range">1–4</span><button type="button" aria-label="{a("next")}">›</button></div>
 <div class="view"><div class="strips">{"".join(strip(*s) for s in STRIPS)}</div></div>
 <div class="ghost" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M1 1l15 9-7 1.5L5.5 18z"/></svg><span><i>{t[other]}</i></span></div></div>'''
-    groups = "\n".join(f'<div class="grp"><h3>{h[n]}</h3><dl>' + "".join(f"<div><dt>{q[n]}</dt><dd>{d[n]}</dd></div>" for q, d in items) + "</dl></div>" for h, items in F)
     rows = [("Pro Tools", 10, ".ptx", "i_pt"), ("Reaper", 0, ".rpp", "i_re"), ("Ableton Live", 0, ".als", "i_al"), ("Studio One", 0, ".song", "i_so"), ("FL Studio", 12, ".flp, .zip", "i_fl")]
     table = "".join(f'<tr><th scope="row">{p + (" " + t["i_v"].format(v) if v else "")}</th><td><code>{f}</code></td><td>{t[k]}</td></tr>' for p, v, f, k in rows)
     li = lambda keys: "".join(f"<li>{t[k]}</li>" for k in keys)
@@ -64,13 +63,12 @@ def page(n):
 <p class="lead">{t["lead"]}</p>
 {cta(t["download"])}
 <p class="meta">{t["meta"]}</p></div>'''
+        blocks = acc("connect", t["c_h"], f'<p class="intro">{t["c_p"]}</p>{net}')
+        blocks += "".join(acc(key, title, "<ul>" + "".join(f"<li>{x}</li>" for x in lines) + "</ul>" + "".join(group(*F[i]) for i in nums)) for (key, nums), (title, lines) in zip((("edit", [2]), ("live", [5, 0, 1]), ("mix", [3, 4, 6, 7])), ACC[code]))
+        blocks += acc("import", t["i_h"], f'<p class="intro">{t["i_p"]}</p>{imports}')
         body = f'''{together}
-<section id="connect"><div class="w"><h2>{t["c_h"]}</h2><p class="intro">{t["c_p"]}</p>
-{net}</div></section>
-<section id="features" class="feat"><div class="w"><h2>{t["f_h"]}</h2>
-{groups}</div></section>
-<section id="import"><div class="w"><h2>{t["i_h"]}</h2><p class="intro">{t["i_p"]}</p>
-{imports}</div></section>
+<section id="features"><div class="w"><h2>{t["f_h"]}</h2>
+{blocks}</div></section>
 <section id="start"><div class="w"><h2>{t["s_h"]}</h2><div class="start"><div>{steps(("s_1", "s_2", "s_3"))}</div>
 <div><h3>{t["s_need"]}</h3><ul>{li(("s_need1", "s_need2", "s_need3", "s_need4"))}</ul></div>
 <div><h3>{t["s_know"]}</h3><ul>{li(("s_know1", "s_know2", "s_know3", "s_know4"))}</ul></div></div>

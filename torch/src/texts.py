@@ -219,3 +219,22 @@ NEW = {"ru": {
 "smartscreen": "<b>Про Windows SmartScreen:</b> сертификат подписи кода стоит как хороший студийный микрофон, поэтому при первом запуске Windows поворчит. Исходный код открыт (GPLv3), контрольные суммы SHA-256 лежат на странице релиза.",
 "know": "Стоит знать",
 }}
+
+# The blocks that open, for the languages that do not have the new layout yet: title and short lines, in the order edit, live, mix
+ACC = {
+"en": [
+ ("Editing, Warp, MIDI and familiar keys", ["One smart cursor, a pencil that goes down to single samples, and a six-band EQ on every clip.", "Warp with tempo detection and three stretch modes, a MIDI editor and ARA 2 (hello, Melodyne).", "Keys like in Pro Tools, Reaper, Studio One, FL Studio or Ableton Live. Your fingers can stay as they are."]),
+ ("Voice, video and live MIDI over the wire", ["Voice chat with local neural noise removal. It stays out of your tracks.", "Text chat with pictures and files that lives in the project, plus screen or camera sharing.", "Play your keys for the whole session. Lost notes fix themselves."]),
+ ("Mixing, plugins and files", ["Folder buses, sends, automation and renders to a LUFS or peak target.", "VST3 and ARA 2, freeze and delay compensation.", "One folder per project, autosaves, and transfers that pick up after a dropout."]),
+],
+"de": [
+ ("Schnitt, Warp, MIDI und vertraute Tasten", ["Ein Cursor für alles, ein Stift bis auf Sample-Ebene und ein 6-Band-EQ auf jedem Clip.", "Warp mit Tempoerkennung und drei Stretch-Modi, MIDI-Editor und ARA 2 (Melodyne).", "Tastaturbelegungen nach Pro Tools, Reaper, Studio One, FL Studio und Ableton Live."]),
+ ("Sprache, Video und Live-MIDI übers Netz", ["Sprachchat mit lokaler Rauschunterdrückung. In den Spuren landet davon nichts.", "Textchat mit Bildern und Dateien, gespeichert im Projekt, dazu Bildschirm- oder Kamerafreigabe.", "Live-MIDI für die ganze Session. Verlorene Noten werden automatisch korrigiert."]),
+ ("Mischen, Plugins und Dateien", ["Ordner als Busse, Sends, Automation und Rendern auf einen LUFS- oder Peak-Zielwert.", "VST3 und ARA 2, Freeze und Latenzausgleich.", "Ein Ordner pro Projekt, Autosave und Übertragungen, die nach einem Abbruch weiterlaufen."]),
+],
+"uk": [
+ ("Монтаж, Warp, MIDI та звичні клавіші", ["Один розумний курсор для всього, олівець по хвилі аж до семплів і 6-смуговий EQ на кожному кліпі.", "Warp із визначенням темпу та трьома режимами розтягування, MIDI-редактор і ARA 2 (Melodyne).", "Розкладки клавіш як у Pro Tools, Reaper, Studio One, FL Studio та Ableton Live."]),
+ ("Голос, відео та живе MIDI мережею", ["Голосовий чат із нейромережевим шумодавом: працює локально й у доріжки не лізе.", "Текстовий чат із картинками та файлами зберігається в проєкті, плюс показ екрана або камери.", "Живе MIDI: грай на клавіатурі одразу для всієї сесії, загублені ноти лагодяться самі."]),
+ ("Зведення, плагіни та файли", ["Папки-шини, посили, автоматизація й рендер із нормалізацією за LUFS або піком.", "VST3 і ARA 2, freeze та компенсація затримки.", "Одна папка на проєкт, автозбереження й довантаження файлів після обриву."]),
+],
+}
