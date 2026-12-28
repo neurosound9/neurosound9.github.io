@@ -48,6 +48,9 @@ const run=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(ste
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)run()}).observe(box);
 desks.forEach(paint);level.forEach((_,i)=>show(i));
 })();
+/* a link to something inside a closed block opens it */
+const reveal=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
+addEventListener('hashchange',reveal);reveal();
 /* the language links keep the place on the page */
 document.querySelectorAll('.langs a').forEach(a=>a.addEventListener('click',()=>{
  const s=[...document.querySelectorAll('section[id]')].filter(x=>x.getBoundingClientRect().top<innerHeight*.5).pop();if(s)a.href=a.href.split('#')[0]+'#'+s.id}));

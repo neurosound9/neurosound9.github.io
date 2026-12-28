@@ -88,6 +88,19 @@ code{font:14px ui-monospace,Consolas,monospace;color:var(--or)}
 .start h3{font-size:16px;margin-bottom:12px}.start ul{margin:0;padding-left:18px;display:grid;gap:9px;color:var(--dim);font-size:16px}.start ul b{color:var(--tx)}.start li::marker{color:#77787f}
 footer{margin-top:clamp(64px,9vw,112px);border-top:1px solid #26262a;padding:34px 0 48px;font-size:15px;color:var(--dim)}footer .w{display:grid;gap:12px}footer p{max-width:62rem}
 
+.badge{display:inline-block;padding:6px 12px;margin-bottom:22px;border-radius:999px;background:#ffa64d1f;color:var(--or);font:700 12px/1.5 var(--ui)}
+.hero h1 code{display:inline-block;margin-top:12px;max-width:100%;overflow-wrap:anywhere;font:700 .56em/1.4 ui-monospace,Consolas,monospace;letter-spacing:0;color:var(--or);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.card .tag{font:700 11px var(--ui);text-transform:uppercase;letter-spacing:.06em;color:var(--or)}.card h3{font-size:17px;line-height:1.35;margin:10px 0}.card p:last-child{color:var(--dim);font-size:16px}
+.acc{border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:0 20px}.intro+.acc{margin-top:30px}
+.acc summary{cursor:pointer;padding:18px 0;font:700 16px/1.4 var(--ui);color:#fff}.acc summary::marker{color:var(--or)}.acc[open] summary{color:var(--or)}
+.acc>div{padding-bottom:22px}.acc ul{margin:0 0 20px;padding-left:20px;display:grid;gap:8px}.acc li::marker{color:var(--or)}
+.acc .intro{margin-top:0}.acc .conn{margin-top:24px}.acc .tbl{margin-top:20px}
+.acc .grp{padding:24px 0 0;margin-top:0}.acc .grp+.grp{margin-top:24px}
+.acc#know ul{margin:0;color:var(--dim)}.acc li b{color:var(--tx)}
+.notice{border-left:3px solid var(--or);background:#ffa64d12;border-radius:0 8px 8px 0;padding:16px 20px;margin-top:24px;max-width:52rem;color:var(--dim)}.notice b{color:var(--tx)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.acc{padding:0 14px}}
 @media(max-width:860px){.bar nav{display:none}.conn{grid-template-columns:1fr}.grp{grid-template-columns:1fr;gap:16px}.start{grid-template-columns:1fr}}
 @media(max-width:720px){.hero .w{grid-template-columns:1fr;gap:28px}.flame{order:-1}.flame svg{width:168px}.desks{grid-template-columns:1fr}
 .fd{height:120px}
