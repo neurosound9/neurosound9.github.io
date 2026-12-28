@@ -42,8 +42,8 @@ def page(n):
     shot = f'''<div class="w"><figure class="shot"><a href="{base}img/edit-mixer.webp"><picture><source media="(max-width:600px)" srcset="{base}img/edit-mixer-phone.webp" width="1010" height="1006"><img src="{base}img/edit-mixer.webp" width="1915" height="1006" alt="{a("shotalt")}"></picture></a><figcaption>{t["shotcap"]}</figcaption></figure></div>'''
     if w:
         nav = w["nav"]
-        hero = f'''<div><p class="badge">{w["badge"]}</p><h1>{w["h1"]}</h1>
-<p class="lead">{w["lead"]}</p>
+        hero = f'''<div><p class="badge">{w["badge"]}</p><h1>{t["h1"]}</h1>
+<p class="lead">{t["lead"]}</p>
 {cta(w["download"])}
 <p class="meta">{w["meta"]}</p></div>'''
         cards = "".join(f'<article class="card"><p class="tag">{tag}</p><h3>{h}</h3><p>{p}</p></article>' for tag, h, p in w["cards"])
