@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://neurosound9.github.io/torch/"
 REPO = "https://github.com/neurosound9/Torch"
 REL = REPO + "/releases"
-V = 4  # raise with every change of css or js, otherwise browsers keep the old files
+V = 5  # raise with every change of css or js, otherwise browsers keep the old files
 LOGO = (ROOT / "src" / "logo.svg").read_text().strip()
 STRIPS = [("#ff6b6b", "KICK"), ("#ffe066", "SNARE"), ("#66d9e8", "BASS"), ("#8ce99a", "VOX"), ("#ffa64d", "GTR L"), ("#ffa64d", "GTR R"), ("#74c0fc", "KEYS"), ("#d9dadd", "ROOM")]
 url = lambda code: SITE + ("" if code == "en" else code + "/")

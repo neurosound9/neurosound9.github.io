@@ -89,7 +89,6 @@ code{font:14px ui-monospace,Consolas,monospace;color:var(--or)}
 footer{margin-top:clamp(64px,9vw,112px);border-top:1px solid #26262a;padding:34px 0 48px;font-size:15px;color:var(--dim)}footer .w{display:grid;gap:12px}footer p{max-width:62rem}
 
 .badge{display:inline-block;padding:6px 12px;margin-bottom:22px;border-radius:999px;background:#ffa64d1f;color:var(--or);font:700 12px/1.5 var(--ui)}
-.hero h1 code{display:inline-block;margin-top:12px;max-width:100%;overflow-wrap:anywhere;font:700 .56em/1.4 ui-monospace,Consolas,monospace;letter-spacing:0;color:var(--or);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 12px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.card .tag{font:700 11px var(--ui);text-transform:uppercase;letter-spacing:.06em;color:var(--or)}.card h3{font-size:17px;line-height:1.35;margin:10px 0}.card p:last-child{color:var(--dim);font-size:16px}
 .acc{border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:0 20px}.intro+.acc{margin-top:30px}
