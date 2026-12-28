@@ -6,8 +6,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://neurosound9.github.io/torch/"
 REPO = "https://github.com/neurosound9/Torch"
 REL = REPO + "/releases"
-V = 2  # raise with every change of css or js, otherwise browsers keep the old files
+V = 3  # raise with every change of css or js, otherwise browsers keep the old files
 LOGO = (ROOT / "src" / "logo.svg").read_text().strip()
+STRIPS = [("#ff6b6b", "KICK"), ("#ffe066", "SNARE"), ("#66d9e8", "BASS"), ("#8ce99a", "VOX"), ("#ffa64d", "GTR L"), ("#ffa64d", "GTR R"), ("#74c0fc", "KEYS"), ("#d9dadd", "ROOM")]
 url = lambda code: SITE + ("" if code == "en" else code + "/")
 
 def page(n):
@@ -18,6 +19,12 @@ def page(n):
     manual = REPO + "/blob/main/docs/" + ("MANUAL.ru.md" if code in ("ru", "uk") else "MANUAL.md")
     langs = "".join(f'<a href="{base + ("" if c == "en" else c + "/") or "./"}" hreflang="{c}" lang="{c}" title="{name}"{" aria-current=true" if c == code else ""}>{short}</a>' for c, short, name in LANGS)
     alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c, _, _ in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">'
+    strip = lambda c, name: f'<div class="strip" style="--c:{c}"><div class="fd" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-label="{a("fader")}: {name}" style="--v:70"><i class="fill"></i><i class="mt"></i><i class="cap"></i></div><div class="db">0.0</div><div class="nm">{name}</div></div>'
+    desk = lambda me, other: f'''<div class="desk" role="group" aria-label="{a(me)}"><div class="dh"><span class="who">{t[me]}</span><div class="mode"><button type="button" aria-pressed="true">FULL COOP</button><button type="button" aria-pressed="false">SOLO VIEW</button></div></div>
+<div class="tr"><button class="pl" type="button" aria-pressed="false" aria-label="{a("play")}"></button><span class="pos">009.1</span></div>
+<div class="pager"><button type="button" aria-label="{a("prev")}">‹</button><span class="range">1–4</span><button type="button" aria-label="{a("next")}">›</button></div>
+<div class="view"><div class="strips">{"".join(strip(*s) for s in STRIPS)}</div></div>
+<div class="ghost" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M1 1l15 9-7 1.5L5.5 18z"/></svg><span><i>{t[other]}</i></span></div></div>'''
     groups = "\n".join(f'<div class="grp"><h3>{h[n]}</h3><dl>' + "".join(f"<div><dt>{q[n]}</dt><dd>{d[n]}</dd></div>" for q, d in items) + "</dl></div>" for h, items in F)
     rows = [("Pro Tools", 10, ".ptx", "i_pt"), ("Reaper", 0, ".rpp", "i_re"), ("Ableton Live", 0, ".als", "i_al"), ("Studio One", 0, ".song", "i_so"), ("FL Studio", 12, ".flp, .zip", "i_fl")]
     table = "".join(f'<tr><th scope="row">{p + (" " + t["i_v"].format(v) if v else "")}</th><td><code>{f}</code></td><td>{t[k]}</td></tr>' for p, v, f, k in rows)
@@ -41,9 +48,11 @@ def page(n):
 <p class="lead">{t["lead"]}</p>
 <div class="cta"><a class="btn main" href="{REL}">{t["download"]}</a><a class="btn" href="{manual}">{t["manual"]}</a><a class="btn" href="{REPO}">{t["source"]}</a></div>
 <p class="meta">{t["meta"]}</p></div>
-<div class="flame">{LOGO}<p>{t["flame"]}</p></div></div></div>
+<div class="flame">{LOGO}</div></div></div>
 <div class="w"><figure class="shot"><a href="{base}img/edit-mixer.webp"><picture><source media="(max-width:600px)" srcset="{base}img/edit-mixer-phone.webp" width="1010" height="1006"><img src="{base}img/edit-mixer.webp" width="1915" height="1006" alt="{a("shotalt")}"></picture></a><figcaption>{t["shotcap"]}</figcaption></figure></div>
-<section id="together"><div class="w"><h2>{t["t_h"]}</h2><p class="intro">{t["t_p"]}</p></div></section>
+<section id="together"><div class="w"><h2>{t["t_h"]}</h2><p class="intro">{t["t_p"]}</p>
+<div class="desks" data-play="{a("play")}" data-stop="{a("stop")}">{desk("you", "mate")}
+{desk("mate", "you")}</div><p class="fine">{t["demo_note"]}</p></div></section>
 <section id="connect"><div class="w"><h2>{t["c_h"]}</h2><p class="intro">{t["c_p"]}</p>
 <div class="conn">{steps(("c_1", "c_2", "c_3"))}
 <div class="net"><svg viewBox="0 0 400 222" role="img" aria-label="{a("d_direct")}. {a("d_alt")}: {a("d_relay")}."><path class="rl" d="M50 84V176H138M262 176H350V84"/><path class="dl" d="M104 57H296"/><rect class="bx" x="2" y="30" width="96" height="54" rx="9"/><rect class="bx" x="302" y="30" width="96" height="54" rx="9"/><rect class="bx" x="142" y="154" width="116" height="44" rx="9"/><g text-anchor="middle"><text x="50" y="61.5">{t["d_host"]}</text><text x="350" y="61.5">{t["d_guest"]}</text><text x="200" y="180.5">{t["d_relay"]}</text><text class="s" x="200" y="40" style="fill:#ffa64d">{t["d_direct"]}</text><text class="s" x="200" y="140">{t["d_alt"]}</text></g></svg><p class="fine">{t["d_cap"]}</p></div></div></div></section>
@@ -57,7 +66,7 @@ def page(n):
 <div class="cta"><a class="btn main" href="{REL}">{t["download"]}</a><a class="btn" href="{manual}">{t["manual"]}</a><a class="btn" href="{REPO}">{t["source"]}</a></div></div></section>
 </main>
 <footer><div class="w"><p>{t["l_by"]} <a href="https://neurosound9.github.io/portfolio/">Vlad Rybalkin (neurosound)</a>, © 2026</p><p>{t["l_1"]}</p><p>{t["l_2"]}</p></div></footer>
-<script src="{base}logo.js?v={V}"></script><script src="{base}lang.js?v={V}"></script>
+<script src="{base}logo.js?v={V}"></script><script src="{base}demo.js?v={V}"></script>
 </body></html>
 '''
 
