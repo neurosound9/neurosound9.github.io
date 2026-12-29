@@ -217,7 +217,7 @@ NEW = {"ru": {
 "acc": [
  ("edit", "Монтаж, Warp, MIDI и привычные хоткеи", ["Один умный курсор для всего, карандаш по волне до сэмплов и 6-полосный EQ прямо на каждом клипе.", "Warp с определением темпа и 3 режимами растяжения, MIDI-редактор и ARA 2 (Melodyne).", "Готовые раскладки клавиш из Pro Tools, Reaper, Studio One, FL Studio и Ableton Live."], [2]),
  ("live", "Голос, видео и живое MIDI по сети", ["Встроенный голосовой чат с нейросетевым шумодавом: работает локально и не лезет в дорожки.", "Текстовый чат с картинками и файлами хранится прямо в проекте, плюс показ экрана или камеры.", "Живое MIDI: играй на клавиатуре сразу для всей сессии, потерянные ноты чинятся сами."], [5, 0, 1]),
- ("mix", "Сведение, плагины и файлы", ["Папки-шины, посылы, автоматизация и рендер с нормализацией по LUFS или пику.", "VST3 и ARA 2, freeze и компенсация задержки.", "Одна папка на проект, автосохранения и докачка файлов после обрыва."], [3, 4, 6, 7]),
+ ("mix", "Сведение, плагины и файлы", ["Папки-шины, посылы, автоматизация и рендер с нормализацией по LUFS или пику.", "VST3 и ARA 2, freeze и компенсация задержки.", "Плагин для TouchDesigner: звук, ноты, такт и микшер каждой дорожки прямо в визуал.", "Одна папка на проект, автосохранения и докачка файлов после обрыва."], [3, 4, 6, 7]),
 ],
 "connect": "Как устроено соединение",
 "import": "Импорт проектов из других DAW",
@@ -232,16 +232,16 @@ ACC = {
 "en": [
  ("Editing, Warp, MIDI and familiar keys", ["One smart cursor, a pencil that goes down to single samples, and a six-band EQ on every clip.", "Warp with tempo detection and three stretch modes, a MIDI editor and ARA 2 (hello, Melodyne).", "Keys like in Pro Tools, Reaper, Studio One, FL Studio or Ableton Live. Your fingers can stay as they are."]),
  ("Voice, video and live MIDI over the wire", ["Voice chat with local neural noise removal. It stays out of your tracks.", "Text chat with pictures and files that lives in the project, plus screen or camera sharing.", "Play your keys for the whole session. Lost notes fix themselves."]),
- ("Mixing, plugins and files", ["Folder buses, sends, automation and renders to a LUFS or peak target.", "VST3 and ARA 2, freeze and delay compensation.", "One folder per project, autosaves, and transfers that pick up after a dropout."]),
+ ("Mixing, plugins and files", ["Folder buses, sends, automation and renders to a LUFS or peak target.", "VST3 and ARA 2, freeze and delay compensation.", "A TouchDesigner plugin: sound, notes, bar and mixer of every track, straight into your visuals.", "One folder per project, autosaves, and transfers that pick up after a dropout."]),
 ],
 "de": [
  ("Schnitt, Warp, MIDI und vertraute Tasten", ["Ein Cursor für alles, ein Stift bis auf Sample-Ebene und ein 6-Band-EQ auf jedem Clip.", "Warp mit Tempoerkennung und drei Stretch-Modi, MIDI-Editor und ARA 2 (Melodyne).", "Tastaturbelegungen nach Pro Tools, Reaper, Studio One, FL Studio und Ableton Live."]),
  ("Sprache, Video und Live-MIDI übers Netz", ["Sprachchat mit lokaler Rauschunterdrückung. In den Spuren landet davon nichts.", "Textchat mit Bildern und Dateien, gespeichert im Projekt, dazu Bildschirm- oder Kamerafreigabe.", "Live-MIDI für die ganze Session. Verlorene Noten werden automatisch korrigiert."]),
- ("Mischen, Plugins und Dateien", ["Ordner als Busse, Sends, Automation und Rendern auf einen LUFS- oder Peak-Zielwert.", "VST3 und ARA 2, Freeze und Latenzausgleich.", "Ein Ordner pro Projekt, Autosave und Übertragungen, die nach einem Abbruch weiterlaufen."]),
+ ("Mischen, Plugins und Dateien", ["Ordner als Busse, Sends, Automation und Rendern auf einen LUFS- oder Peak-Zielwert.", "VST3 und ARA 2, Freeze und Latenzausgleich.", "Ein Plugin für TouchDesigner: Klang, Noten, Takt und Mixer jeder Spur, direkt in die Visuals.", "Ein Ordner pro Projekt, Autosave und Übertragungen, die nach einem Abbruch weiterlaufen."]),
 ],
 "uk": [
  ("Монтаж, Warp, MIDI та звичні клавіші", ["Один розумний курсор для всього, олівець по хвилі аж до семплів і 6-смуговий EQ на кожному кліпі.", "Warp із визначенням темпу та трьома режимами розтягування, MIDI-редактор і ARA 2 (Melodyne).", "Розкладки клавіш як у Pro Tools, Reaper, Studio One, FL Studio та Ableton Live."]),
  ("Голос, відео та живе MIDI мережею", ["Голосовий чат із нейромережевим шумодавом: працює локально й у доріжки не лізе.", "Текстовий чат із картинками та файлами зберігається в проєкті, плюс показ екрана або камери.", "Живе MIDI: грай на клавіатурі одразу для всієї сесії, загублені ноти лагодяться самі."]),
- ("Зведення, плагіни та файли", ["Папки-шини, посили, автоматизація й рендер із нормалізацією за LUFS або піком.", "VST3 і ARA 2, freeze та компенсація затримки.", "Одна папка на проєкт, автозбереження й довантаження файлів після обриву."]),
+ ("Зведення, плагіни та файли", ["Папки-шини, посили, автоматизація й рендер із нормалізацією за LUFS або піком.", "VST3 і ARA 2, freeze та компенсація затримки.", "Плагін для TouchDesigner: звук, ноти, такт і мікшер кожної доріжки прямо у візуал.", "Одна папка на проєкт, автозбереження й довантаження файлів після обриву."]),
 ],
 }
