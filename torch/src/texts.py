@@ -14,7 +14,7 @@ T = {
 "n_features": ("Features", "Funktionen", "Возможности", "Можливості"),
 "n_import": ("Import", "Import", "Импорт", "Імпорт"),
 "n_start": ("Install", "Installation", "Установка", "Встановлення"),
-"h1": ("Several people.<br>One project.", "Mehrere Personen.<br>Ein Projekt.", "Несколько человек.<br>Один проект.", "Кілька людей.<br>Один проєкт."),
+"h1": ("TORCH", "TORCH", "TORCH", "TORCH"),
 "lead": ("TORCH is a digital audio workstation in which a whole team records, edits, mixes and turns plugin knobs in the same project at the same moment, on a local network or over the internet.",
  "TORCH ist eine Digital Audio Workstation, in der ein ganzes Team im selben Moment im selben Projekt aufnimmt, schneidet, mischt und an Plugins dreht, im lokalen Netzwerk oder über das Internet.",
  "TORCH: цифровая звуковая рабочая станция, в которой вся команда в один и тот же момент записывает, монтирует, сводит и крутит ручки плагинов в одном проекте, в локальной сети или через интернет.",
