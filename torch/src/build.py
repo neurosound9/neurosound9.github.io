@@ -25,7 +25,7 @@ def page(n):
 <div class="pager"><button type="button" aria-label="{a("prev")}">‹</button><span class="range">1–4</span><button type="button" aria-label="{a("next")}">›</button></div>
 <div class="view"><div class="strips">{"".join(strip(*s) for s in STRIPS)}</div></div>
 <div class="ghost" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M1 1l15 9-7 1.5L5.5 18z"/></svg><span><i>{t[other]}</i></span></div></div>'''
-    rows = [("Pro Tools", 10, ".ptx", "i_pt"), ("Reaper", 0, ".rpp", "i_re"), ("Ableton Live", 0, ".als", "i_al"), ("Studio One", 0, ".song", "i_so"), ("FL Studio", 12, ".flp, .zip", "i_fl")]
+    rows = [("Pro Tools", 10, ".ptx", "i_pt"), ("Reaper", 0, ".rpp", "i_re"), ("Ableton Live", 0, ".als", "i_al"), ("Studio One", 0, ".song", "i_so"), ("FL Studio", 12, ".flp, .zip", "i_fl"), ("Cubase", 14, ".dawproject", "i_cu")]
     table = "".join(f'<tr><th scope="row">{p + (" " + t["i_v"].format(v) if v else "")}</th><td><code>{f}</code></td><td>{t[k]}</td></tr>' for p, v, f, k in rows)
     li = lambda keys: "".join(f"<li>{t[k]}</li>" for k in keys)
     steps = lambda keys: '<ol class="steps">' + "".join(f"<li><span>{t[k]}</span></li>" for k in keys) + "</ol>"
