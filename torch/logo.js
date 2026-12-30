@@ -1,33 +1,22 @@
-/* The burning torch, moving the same way as in the program (drawTorch in Look.cpp) */
+/* The burning torch, drawn and moving as in the program (drawTorch in Look.cpp) */
 (()=>{
 const svg=document.getElementById('torchLogo');if(!svg)return;
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const clamp=(v)=>Math.min(1,Math.max(0,v)),{sin,hypot,atan2,PI,floor}=Math;
-const all=[...svg.querySelectorAll('path')].slice(0,3).map(el=>({el,rgb:el.getAttribute('fill').match(/\w\w/g).map(h=>parseInt(h,16)),still:el.getAttribute('d')}));
-const flames=all.slice(0,2),ring=all[2],glowEl=svg.querySelector('.gl'),box=svg.querySelector('g');
-const sparks=[0,1,2,3].map(()=>box.appendChild(document.createElementNS('http://www.w3.org/2000/svg','circle')));
-/* commands of the flames: M, C, A and Z, all absolute */
-flames.forEach(f=>f.cmd=[...f.still.matchAll(/([MCAZ])([^MCAZ]*)/g)].map(m=>[m[1],(m[2].match(/-?[\d.]+/g)||[]).map(Number)]));
-const moved=(x,y,t,k)=>{
- const dx=x-257,dy=y-238,away=hypot(dx,dy),free=k*clamp((away-72)/90),up=clamp((330-y)/320),a=atan2(dy,dx);
- const lick=sin(a*3-t*5.1)*.6+sin(a*5+t*7.7)*.4,rise=sin(x*.021+t*6.3)*.6+sin(x*.043-t*9.1)*.4,lean=sin(y*.017+t*4.3)*.7+sin(y*.031+t*7.1)*.3,r=Math.max(1,away);
- return (x+free*(lean*26*up+lick*11*dx/r)).toFixed(1)+' '+(y+free*(rise*30*up*up+lick*9*dy/r)).toFixed(1)};
-const draw=(t,k)=>{
- const glow=k*(.3+.12*(sin(t*8.3)+sin(t*13.7))),b=1/(1+.22*glow);
- glowEl.setAttribute('opacity',glow.toFixed(3));
- all.forEach(p=>p.el.setAttribute('fill','rgb('+p.rgb.map(c=>Math.round(255-b*(255-c)))+')'));
- flames.forEach(f=>f.el.setAttribute('d',f.cmd.map(([c,n])=>{
-  if(c==='A')return'A'+n.slice(0,5).join(' ')+' '+moved(n[5],n[6],t,k);
-  let o=c;for(let i=0;i<n.length;i+=2)o+=(i?' ':'')+moved(n[i],n[i+1],t,k);return o}).join('')));
- ring.el.setAttribute('transform','rotate('+((t*2.4%(2*PI))*k*180/PI).toFixed(2)+' 257 238)');
- sparks.forEach((s,i)=>{const n=t*.55+i*.27,life=n%1,turn=floor(n)*2.4+i;
-  s.setAttribute('cx',(257+95*sin(turn)+24*sin(life*9+i)).toFixed(1));s.setAttribute('cy',(130-140*life).toFixed(1));
-  s.setAttribute('r',(7.5*(1-life)).toFixed(2));s.setAttribute('opacity',((1-life)*k).toFixed(3))})};
+const fs=svg.querySelector('.fs'),fb=svg.querySelector('.fb'),still=[fs,fb].map(p=>p.getAttribute('d'));
+const sparks=[[5,0,'#f0603a'],[19.5,.45,'#ffb03b'],[12.5,.7,'#f0603a']].map(([x,shift,c])=>{const p=svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg','path'));p.setAttribute('fill',c);return{p,x,shift}});
+const path=a=>'M'+a.map(([x,y])=>x+' '+y.toFixed(2)).join('L')+'Z';
+const draw=t=>{
+ const turn=(n,s)=>Math.sin(2*Math.PI*(n*t/2.4+s)),tip=(n,s,h)=>h*(.62*turn(n,s)+.38*turn(n+1,s*2.7));
+ const a=tip(2,0,1.7),b=tip(3,.33,1.3),c=tip(2,.61,1.5),seam=Math.max(6,6+tip(1,.1,1.4));
+ fs.setAttribute('d',path([[9,-a],[16,7-a],[16,11],[13.5,13.5],[10,13.5],[7.5,16],[7.5,20],[10,22.5],[13,22.5],[seam,27],[6,27],[2,23],[2,14],[9,7]]));
+ fb.setAttribute('d',path([[15.5,6.5-b],[18.5,9.5-b],[18.5,11.5],[20,10],[20,8-c],[23,11-c],[23,23],[17,29],[8,29],[6,27],[seam,27],[13,22.5],[14,22.5],[16.5,20],[16.5,16],[14,13.5],[13.5,13.5],[15.5,11.5]]));
+ sparks.forEach(({p,x,shift})=>{const life=(t/2.4+shift)%1,y=7-life*13,s=.9*(1-life)*Math.min(1,life*6);
+  p.setAttribute('d','M'+x+' '+(y-s).toFixed(2)+'l'+s.toFixed(2)+' '+s.toFixed(2)+' '+(-s).toFixed(2)+' '+s.toFixed(2)+' '+(-s).toFixed(2)+' '+(-s).toFixed(2)+'Z')})};
 let seconds=0,last=0,frame=0,seen=false;
-const step=(now)=>{frame=requestAnimationFrame(step);if(now-last<30)return;seconds+=Math.min(100,now-last)/1000;last=now;draw(seconds,1)};
+const step=now=>{frame=requestAnimationFrame(step);if(now-last<30)return;seconds+=Math.min(100,now-last)/1000;last=now;draw(seconds)};
 /* burns only while it is on the screen, and stands still for those who asked for less motion */
 const update=()=>{cancelAnimationFrame(frame);frame=0;
- if(calm.matches){all.forEach(p=>p.el.setAttribute('d',p.still));ring.el.removeAttribute('transform');glowEl.setAttribute('opacity',0);sparks.forEach(s=>s.setAttribute('opacity',0));return}
+ if(calm.matches){fs.setAttribute('d',still[0]);fb.setAttribute('d',still[1]);sparks.forEach(s=>s.p.setAttribute('d',''));return}
  if(seen){last=performance.now();frame=requestAnimationFrame(step)}};
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;update()}).observe(svg);
 calm.addEventListener('change',update);

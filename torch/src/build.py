@@ -6,9 +6,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://neurosound9.github.io/torch/"
 REPO = "https://github.com/neurosound9/Torch"
 REL = REPO + "/releases"
-V = 5  # raise with every change of css or js, otherwise browsers keep the old files
+V = 6  # raise with every change of css or js, otherwise browsers keep the old files
 LOGO = (ROOT / "src" / "logo.svg").read_text().strip()
-STRIPS = [("#ff6b6b", "KICK"), ("#ffe066", "SNARE"), ("#66d9e8", "BASS"), ("#8ce99a", "VOX"), ("#ffa64d", "GTR L"), ("#ffa64d", "GTR R"), ("#74c0fc", "KEYS"), ("#d9dadd", "ROOM")]
+STRIPS = [("#a4ea82", "KICK"), ("#66e5b6", "SNARE"), ("#8ea6f7", "BASS"), ("#ff9973", "VOX"), ("#ef87cb", "GTR L"), ("#ff879b", "GTR R"), ("#ffba67", "KEYS"), ("#5bdbe2", "ROOM")]
+WORD = '<svg viewBox="0 0 47.6 10" aria-hidden="true"><path fill="currentColor" d="M0 0L6.6 0L8 1.4L8 2L0 2ZM3 2.7L5 2.7L5 10L3 10ZM9.9 4.65L9.9 0L15.9 0L17.9 2L17.9 4.65L15.9 4.65L15.9 2.8L15.1 2L11.9 2L11.9 4.65ZM9.9 5.35L11.9 5.35L11.9 7.2L12.7 8L15.9 8L15.9 5.35L17.9 5.35L17.9 10L11.9 10L9.9 8ZM19.8 2.7L21.8 2.7L21.8 10L19.8 10ZM19.8 0L25.8 0L27.8 2L27.8 4.6L26.2 6.2L22.5 6.2L22.5 4.2L25.1 4.2L25.8 3.5L25.8 2.8L25 2L19.8 2ZM24.4 6.9L26.8 6.9L27.8 7.9L27.8 10L25.8 10L25.8 8.3ZM29.7 0L35.7 0L37.7 2L37.7 3.2L35.7 3.2L35.7 2.8L34.9 2L31.7 2L31.7 7.2L32.5 8L37.7 8L37.7 10L31.7 10L29.7 8ZM39.6 0L41.6 0L41.6 10L39.6 10ZM45.6 0L46.2 0L47.6 1.4L47.6 10L45.6 10L45.6 6L42.3 6L42.3 4L45.6 4Z"/></svg>'
 url = lambda code: SITE + ("" if code == "en" else code + "/")
 
 def page(n):
@@ -33,13 +34,13 @@ def page(n):
     group = lambda h, items: f'<div class="grp"><h3>{h[n]}</h3><dl>' + "".join(f"<div><dt>{q[n]}</dt><dd>{d[n]}</dd></div>" for q, d in items) + "</dl></div>"
     acc = lambda key, title, body: f'<details class="acc" id="{key}"><summary>{title}</summary><div>{body}</div></details>'
     net = f'''<div class="conn">{steps(("c_1", "c_2", "c_3"))}
-<div class="net"><svg viewBox="0 0 400 222" role="img" aria-label="{a("d_direct")}. {a("d_alt")}: {a("d_relay")}."><path class="rl" d="M50 84V176H138M262 176H350V84"/><path class="dl" d="M104 57H296"/><rect class="bx" x="2" y="30" width="96" height="54" rx="9"/><rect class="bx" x="302" y="30" width="96" height="54" rx="9"/><rect class="bx" x="142" y="154" width="116" height="44" rx="9"/><g text-anchor="middle"><text x="50" y="61.5">{t["d_host"]}</text><text x="350" y="61.5">{t["d_guest"]}</text><text x="200" y="180.5">{t["d_relay"]}</text><text class="s" x="200" y="40" style="fill:#ffa64d">{t["d_direct"]}</text><text class="s" x="200" y="140">{t["d_alt"]}</text></g></svg><p class="fine">{t["d_cap"]}</p></div></div>'''
+<div class="net"><svg viewBox="0 0 400 222" role="img" aria-label="{a("d_direct")}. {a("d_alt")}: {a("d_relay")}."><path class="rl" d="M50 84V176H138M262 176H350V84"/><path class="dl" d="M104 57H296"/><rect class="bx" x="2" y="30" width="96" height="54" rx="9"/><rect class="bx" x="302" y="30" width="96" height="54" rx="9"/><rect class="bx" x="142" y="154" width="116" height="44" rx="9"/><g text-anchor="middle"><text x="50" y="61.5">{t["d_host"]}</text><text x="350" y="61.5">{t["d_guest"]}</text><text x="200" y="180.5">{t["d_relay"]}</text><text class="s" x="200" y="40" style="fill:#d2d2d2">{t["d_direct"]}</text><text class="s" x="200" y="140">{t["d_alt"]}</text></g></svg><p class="fine">{t["d_cap"]}</p></div></div>'''
     imports = f'''<div class="tbl"><table><thead><tr><th scope="col">{t["i_c1"]}</th><th scope="col">{t["i_c2"]}</th><th scope="col">{t["i_c3"]}</th></tr></thead><tbody>{table}</tbody></table></div><p class="out">{t["i_out"]}</p>'''
     cta = lambda label: f'<div class="cta"><a class="btn main" href="{REL}">{label}</a><a class="btn" href="{manual}">{t["manual"]}</a><a class="btn" href="{REPO}">{t["source"]}</a></div>'
     together = f'''<section id="together"><div class="w"><h2>{t["t_h"]}</h2><p class="intro">{t["t_p"]}</p>
 <div class="desks" data-play="{a("play")}" data-stop="{a("stop")}">{desk("you", "mate")}
 {desk("mate", "you")}</div><p class="fine">{t["demo_note"]}</p></div></section>'''
-    shot = f'''<div class="w"><figure class="shot"><a href="{base}img/edit-mixer.webp"><picture><source media="(max-width:600px)" srcset="{base}img/edit-mixer-phone.webp" width="1010" height="1006"><img src="{base}img/edit-mixer.webp" width="1915" height="1006" alt="{a("shotalt")}"></picture></a><figcaption>{t["shotcap"]}</figcaption></figure></div>'''
+    shot = f'''<div class="w"><figure class="shot"><a href="{base}img/edit-mixer.webp"><picture><source media="(max-width:600px)" srcset="{base}img/edit-mixer-phone.webp" width="1000" height="1160"><img src="{base}img/edit-mixer-1600.webp" srcset="{base}img/edit-mixer-1600.webp 1600w, {base}img/edit-mixer.webp 3200w" sizes="(max-width:1120px) 100vw, 1076px" width="3200" height="2320" alt="{a("shotalt")}"></picture></a><figcaption>{t["shotcap"]}</figcaption></figure></div>'''
     if w:
         nav = w["nav"]
         hero = f'''<div><p class="badge">{w["badge"]}</p><h1>{t["h1"]}</h1>
@@ -79,11 +80,11 @@ def page(n):
 <meta name="description" content="{a("desc")}">
 <link rel="canonical" href="{url(code)}">{alts}
 <meta property="og:type" content="website"><meta property="og:title" content="{a("title")}"><meta property="og:description" content="{a("desc")}"><meta property="og:url" content="{url(code)}"><meta property="og:image" content="{SITE}img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#131314"><link rel="icon" type="image/png" href="{base}img/icon.png">
+<meta name="theme-color" content="#0d0d0d"><link rel="icon" type="image/png" href="{base}img/icon.png">
 <link rel="stylesheet" href="{base}style.css?v={V}">
 </head><body>
 <a class="skip" href="#main">{t["skip"]}</a>
-<div class="bar"><div class="w"><a class="word" href="#main" aria-label="TORCH">TOR<i>CH</i></a>
+<div class="bar"><div class="w"><a class="word" href="#main" aria-label="TORCH">{WORD}</a>
 <nav>{"".join(f'<a href="#{k}">{label}</a>' for k, label in nav)}</nav>
 <div class="langs" role="group" aria-label="{a("langlabel")}">{langs}</div></div></div>
 <main id="main">
