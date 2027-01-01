@@ -1,7 +1,7 @@
 """Writes torch/index.html (English) and torch/{de,ru,uk}/index.html. Run: python3 torch/src/build.py"""
 import html, pathlib, re, sys
 sys.dont_write_bytecode = True
-from texts import T, F, LANGS, NEW, ACC
+from texts import T, F, LANGS, NEW, ACC, VIDEO
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://neurosound9.github.io/torch/"
 REPO = "https://github.com/neurosound9/Torch"
@@ -40,6 +40,9 @@ def page(n):
     together = f'''<section id="together"><div class="w"><h2>{t["t_h"]}</h2><p class="intro">{t["t_p"]}</p>
 <div class="desks" data-play="{a("play")}" data-stop="{a("stop")}">{desk("you", "mate")}
 {desk("mate", "you")}</div><p class="fine">{t["demo_note"]}</p></div></section>'''
+    vh, vp, vc = VIDEO[code]
+    together += f'''
+<section id="video"><div class="w"><h2>{vh}</h2><p class="intro">{vp}</p><div class="cards">{"".join(f'<article class="card"><p class="tag">{a_}</p><h3>{h}</h3><p>{p}</p></article>' for a_, h, p in vc)}</div></div></section>'''
     shot = f'''<div class="w"><figure class="shot"><a href="{base}img/edit-mixer.webp"><picture><source media="(max-width:600px)" srcset="{base}img/edit-mixer-phone.webp" width="1000" height="1160"><img src="{base}img/edit-mixer-1600.webp" srcset="{base}img/edit-mixer-1600.webp 1600w, {base}img/edit-mixer.webp 3200w" sizes="(max-width:1120px) 100vw, 1076px" width="3200" height="2320" alt="{a("shotalt")}"></picture></a><figcaption>{t["shotcap"]}</figcaption></figure></div>'''
     if w:
         nav = w["nav"]

@@ -203,6 +203,26 @@ F = [
 ]),
 ]
 
+# The video chat: heading, introduction, then cards (tag, title, text)
+VIDEO = {
+"en": ("Video chat inside the project", "Press <b>SHARE VIDEO</b>, and the others see your camera or your screen. No separate call is needed.", [
+ ("Camera and screen", "Two pictures at once", "Up to two people can show their camera or screen at the same time. Voice and text chat are in the same panel."),
+ ("Windows", "Put it where you need it", "<b>WINDOW</b> or dragging takes a picture out of the chat into its own window. A double-click makes it full screen."),
+ ("Weak connection", "Sound comes first", "On a weak line the picture gets smaller and less frequent by itself, so voice and edits keep going. Video is not recorded anywhere.")]),
+"de": ("Videochat direkt im Projekt", "Mit <b>SHARE VIDEO</b> sehen die anderen deine Kamera oder deinen Bildschirm. Ein zusätzlicher Videoanruf ist nicht nötig.", [
+ ("Kamera und Bildschirm", "Zwei Bilder gleichzeitig", "Bis zu zwei Personen können gleichzeitig Kamera oder Bildschirm zeigen. Sprach- und Textchat sind im selben Bereich."),
+ ("Fenster", "Das Bild dorthin, wo es passt", "<b>WINDOW</b> oder Ziehen holt ein Bild aus dem Chat in ein eigenes Fenster. Ein Doppelklick schaltet auf Vollbild."),
+ ("Schwache Verbindung", "Der Ton hat Vorrang", "Bei schwacher Leitung wird das Bild von selbst kleiner und seltener, damit Sprache und Bearbeitung weiterlaufen. Video wird nirgends aufgezeichnet.")]),
+"ru": ("Видеочат прямо в проекте", "Нажми <b>SHARE VIDEO</b>, и остальные увидят твою камеру или экран. Отдельный созвон не нужен.", [
+ ("Камера и экран", "Две картинки сразу", "Показывать камеру или экран могут до двух человек одновременно. Голос и текстовый чат в той же панели."),
+ ("Окна", "Картинка там, где удобно", "Кнопкой <b>WINDOW</b> или мышью вытащи картинку из чата в отдельное окно. Двойной щелчок развернёт её на весь экран."),
+ ("Слабая связь", "Сначала звук", "На слабом канале картинка сама становится меньше и реже, чтобы голос и правки шли дальше. Видео нигде не записывается.")]),
+"uk": ("Відеочат просто в проєкті", "Натисніть <b>SHARE VIDEO</b>, і решта побачить вашу камеру або екран. Окремий дзвінок не потрібен.", [
+ ("Камера й екран", "Дві картинки одразу", "Показувати камеру або екран можуть до двох людей одночасно. Голос і текстовий чат у тій самій панелі."),
+ ("Вікна", "Картинка там, де зручно", "Кнопкою <b>WINDOW</b> або мишею витягніть картинку з чату в окреме вікно. Подвійне клацання розгорне її на весь екран."),
+ ("Слабкий зв’язок", "Спершу звук", "На слабкому каналі картинка сама стає меншою й рідшою, щоб голос і правки йшли далі. Відео ніде не записується.")]),
+}
+
 # The new layout (cards and accordions). A language gets it as soon as it has an entry here.
 NEW = {"ru": {
 "nav": [("why", "Фишки"), ("together", "Вместе"), ("features", "Всё остальное"), ("start", "Установка")],
