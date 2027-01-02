@@ -135,27 +135,29 @@ F = [
  (("EQ on every clip", "EQ auf jedem Clip", "Эквалайзер на каждом клипе", "Еквалайзер на кожному кліпі"),
   ("Six bands per clip, shown over its spectrum. Silence removal, consolidate and transposition are there as well.", "Sechs Bänder pro Clip, dargestellt über seinem Spektrum. Dazu Stille entfernen, Zusammenfassen und Transponieren.", "Шесть полос у каждого клипа поверх его спектра. Есть также вырезание тишины, склейка и транспонирование.", "Шість смуг у кожного кліпу поверх його спектра. Є також вирізання тиші, склеювання й транспонування.")),
  (("MIDI editor", "MIDI-Editor", "MIDI-редактор", "MIDI-редактор"),
-  ("Velocity and controller lanes, quantise with swing, scale highlighting and note retrigger. AS PLAYED brings back the original timing.", "Spuren für Velocity und Controller, Quantisierung mit Swing, Hervorhebung der Tonart und Noten-Retrigger. AS PLAYED stellt das gespielte Timing wieder her.", "Полосы силы нажатия и контроллеров, квантизация со свингом, подсветка тональности и повтор нот. AS PLAYED возвращает сыгранное.", "Смуги сили натискання та контролерів, квантизація зі свінгом, підсвічування тональності й повтор нот. AS PLAYED повертає зігране.")),
+  ("Velocity and controller lanes, quantise with swing, a view of only the notes in the key, and note retrigger. AS PLAYED brings back the original timing.", "Spuren für Velocity und Controller, Quantisierung mit Swing, Ansicht nur mit den Noten der Tonart und Noten-Retrigger. AS PLAYED stellt das gespielte Timing wieder her.", "Полосы силы нажатия и контроллеров, квантизация со свингом, показ только нот выбранной тональности и повтор нот. AS PLAYED возвращает сыгранное.", "Смуги сили натискання та контролерів, квантизація зі свінгом, показ лише нот вибраної тональності й повтор нот. AS PLAYED повертає зігране.")),
  (("Familiar keys", "Vertraute Tasten", "Знакомые клавиши", "Знайомі клавіші"),
   ("Layouts modelled on Pro Tools, Reaper, Studio One, FL Studio and Ableton Live. Every key can be changed. Touch screens work on Windows.", "Belegungen nach dem Vorbild von Pro Tools, Reaper, Studio One, FL Studio und Ableton Live. Jede Taste ist änderbar. Touchscreens funktionieren unter Windows.", "Раскладки по образцу Pro Tools, Reaper, Studio One, FL Studio и Ableton Live. Любую клавишу можно сменить. На Windows работает сенсорный экран.", "Розкладки за зразком Pro Tools, Reaper, Studio One, FL Studio та Ableton Live. Будь-яку клавішу можна змінити. На Windows працює сенсорний екран.")),
  (("Rack", "Rack", "Rack", "Rack"),
   ("Drum pads with a sampler: up to eight layers per pad, slicing, REPEAT, loops that follow the tempo, warp markers inside a sound as in Edit, choke groups, presets and a mixer channel for every pad.", "Drum-Pads mit Sampler: bis zu acht Layer pro Pad, Slicing, REPEAT, Loops im Songtempo, Warp-Marker im Sound wie in Edit, Choke-Gruppen, Presets und ein Mixerkanal pro Pad.", "Пэды с сэмплером: до восьми слоёв на пэде, нарезка, REPEAT, лупы в темпе песни, warp-маркеры внутри звука, как в Edit, choke-группы, пресеты и свой канал микшера у каждого пэда.", "Педи із семплером: до восьми шарів на педі, нарізка, REPEAT, лупи в темпі пісні, warp-маркери всередині звуку, як в Edit, choke-групи, пресети та власний канал мікшера в кожного педа.")),
+ (("Tempo and markers", "Tempo und Marker", "Темп и маркеры", "Темп і маркери"),
+  ("A tempo curve with jumps and smooth changes, markers with a tempo of their own, and a click with count-in and your own sounds.", "Tempokurve mit Sprüngen und weichen Übergängen, Marker mit eigenem Tempo und ein Klick mit Vorzähler und eigenen Sounds.", "Кривая темпа со скачками и плавными переходами, маркеры со своим темпом, метроном с отсчётом и своими звуками.", "Крива темпу зі стрибками та плавними переходами, маркери з власним темпом, метроном із відліком і своїми звуками.")),
  (("Rulers and meters", "Lineale und Pegel", "Линейки и уровни", "Лінійки та рівні"),
   ("Bars, time and samples at once, the length of a selection, meters in dBFS with PEAK and RMS, track numbers.", "Takte, Zeit und Samples gleichzeitig, Länge der Auswahl, Pegel in dBFS mit PEAK und RMS, Spurnummern.", "Такты, время и семплы одновременно, длина выделения, уровни в dBFS с PEAK и RMS, номера дорожек.", "Такти, час і семпли одночасно, довжина виділення, рівні в dBFS з PEAK і RMS, номери доріжок.")),
 ]),
 (("Mixing and routing", "Mischen und Routing", "Сведение и маршруты", "Зведення та маршрути"), [
  (("Folders are buses", "Ordner sind Busse", "Папки как шины", "Папки як шини"),
-  ("A folder groups tracks and carries their common sound through its own fader and plugins..", "Ein Ordner fasst Spuren zusammen und führt ihren gemeinsamen Klang durch eigenen Fader und eigene Plugins.", "Папка собирает дорожки и ведёт их общий звук через свой фейдер и плагины.", "Папка збирає доріжки й веде їхній спільний звук через власний фейдер і плагіни.")),
+  ("A folder groups tracks and carries their common sound through its own fader and plugins.", "Ein Ordner fasst Spuren zusammen und führt ihren gemeinsamen Klang durch eigenen Fader und eigene Plugins.", "Папка собирает дорожки и ведёт их общий звук через свой фейдер и плагины.", "Папка збирає доріжки й веде їхній спільний звук через власний фейдер і плагіни.")),
  (("Routing in one table", "Routing in einer Tabelle", "Маршруты в одной таблице", "Маршрути в одній таблиці"),
-  ("Outputs, inputs and sends as a matrix: tracks in rows, destinations in columns. Several hardware outputs are supported.", "Ausgänge, Eingänge und Sends als Matrix: Spuren in Zeilen, Ziele in Spalten. Mehrere Hardware-Ausgänge werden unterstützt.", "Выходы, входы и посылы матрицей: дорожки в строках, назначения в столбцах. Поддерживается несколько выходов звуковой карты.", "Виходи, входи та посили матрицею: доріжки в рядках, призначення в стовпцях. Підтримується кілька виходів звукової карти.")),
+  ("Outputs, inputs, sends, MIDI and OSC as a matrix: tracks in rows, destinations in columns. Several hardware outputs are supported.", "Ausgänge, Eingänge, Sends, MIDI und OSC als Matrix: Spuren in Zeilen, Ziele in Spalten. Mehrere Hardware-Ausgänge werden unterstützt.", "Выходы, входы, посылы, MIDI и OSC матрицей: дорожки в строках, назначения в столбцах. Поддерживается несколько выходов звуковой карты.", "Виходи, входи, посили, MIDI й OSC матрицею: доріжки в рядках, призначення в стовпцях. Підтримується кілька виходів звукової карти.")),
  (("Automation", "Automation", "Автоматизация", "Автоматизація"),
   ("Volume, pan, sends and plugin parameters, drawn by hand or written live while you move the control.", "Lautstärke, Panorama, Sends und Plugin-Parameter, gezeichnet oder live beim Bewegen des Reglers geschrieben.", "Громкость, панорама, посылы и параметры плагинов: рисуются вручную или пишутся на ходу движением ручки.", "Гучність, панорама, посили та параметри плагінів: малюються вручну або пишуться на ходу рухом ручки.")),
  (("Groups", "Gruppen", "Группы", "Групи"),
   ("Volume, pan, mute, solo, record and clip edits can be linked, each switched on separately.", "Lautstärke, Panorama, Mute, Solo, Aufnahme und Clip-Schnitt lassen sich koppeln, jeweils einzeln zuschaltbar.", "Громкость, панорама, мьют, соло, запись и правки клипов связываются по отдельности.", "Гучність, панорама, м’ют, соло, запис і правки кліпів зв’язуються окремо.")),
  (("Freeze and delay", "Freeze und Latenz", "Freeze и задержка", "Freeze і затримка"),
   ("Freeze a track to unload its plugins. The delay of plugins is compensated automatically and shown per channel.", "Freeze entlädt die Plugins einer Spur. Die Latenz der Plugins wird automatisch ausgeglichen und pro Kanal angezeigt.", "Freeze выгружает плагины дорожки. Задержка плагинов компенсируется сама и показана на каждом канале.", "Freeze вивантажує плагіни доріжки. Затримка плагінів компенсується сама й показана на кожному каналі.")),
- (("Render with loudness", "Rendern mit Lautheit", "Рендер с громкостью", "Рендер із гучністю"),
-  ("Mix, tracks and buses in one go, normalised to a peak or a LUFS value, with a true-peak report for each file.", "Mix, Spuren und Busse in einem Durchgang, auf Peak oder LUFS normalisiert, mit True-Peak-Angabe pro Datei.", "Микс, дорожки и шины за один раз, с нормализацией по пику или LUFS и отчётом true peak для каждого файла.", "Мікс, доріжки й шини за один раз, з нормалізацією за піком або LUFS і звітом true peak для кожного файлу.")),
+ (("Render", "Rendern", "Рендер", "Рендер"),
+  ("Mix, tracks and buses in one go, with or without plugins, as WAV, FLAC or MP3. Afterwards you see loudness and true peak of each file.", "Mix, Spuren und Busse in einem Durchgang, mit oder ohne Plugins, als WAV, FLAC oder MP3. Danach stehen Lautheit und True Peak jeder Datei da.", "Микс, дорожки и шины за один раз, с плагинами или без, в WAV, FLAC или MP3. После рендера видны громкость и true peak каждого файла.", "Мікс, доріжки й шини за один раз, з плагінами або без, у WAV, FLAC або MP3. Після рендеру видно гучність і true peak кожного файлу.")),
 ]),
 (("Plugins", "Plugins", "Плагины", "Плагіни"), [
  (("VST3", "VST3", "VST3", "VST3"),
@@ -175,7 +177,7 @@ F = [
  (("Voice", "Sprache", "Голос", "Голос"),
   ("Voice chat with neural noise removal that runs on your own computer and does not touch the tracks.", "Sprachchat mit neuronaler Rauschunterdrückung, die auf dem eigenen Rechner läuft und die Spuren nicht berührt.", "Голосовой чат с нейросетевым шумоподавлением: оно работает на твоём компьютере и не трогает дорожки.", "Голосовий чат із нейромережевим шумозаглушенням: воно працює на вашому комп’ютері й не чіпає доріжок.")),
  (("Text, files, video", "Text, Dateien, Video", "Текст, файлы, видео", "Текст, файли, відео"),
-  ("Chat with pictures and files that stays with the project, plus camera or screen sharing, up to two at once.", "Chat mit Bildern und Dateien, der beim Projekt bleibt, dazu Kamera oder Bildschirm, bis zu zwei gleichzeitig.", "Чат с картинками и файлами хранится вместе с проектом. Можно показать камеру или экран, до двух сразу.", "Чат із зображеннями та файлами зберігається разом із проєктом. Можна показати камеру або екран, до двох одночасно.")),
+  ("Chat with pictures and files that stays with the project, plus video from everyone: camera, screen or both.", "Chat mit Bildern und Dateien, der beim Projekt bleibt, dazu Video von allen: Kamera, Bildschirm oder beides.", "Чат с картинками и файлами хранится вместе с проектом. Видео может включить каждый: камеру, экран или и то и другое.", "Чат із зображеннями та файлами зберігається разом із проєктом. Відео може ввімкнути кожен: камеру, екран або обидва.")),
  (("Live MIDI", "Live-MIDI", "Живое MIDI", "Живе MIDI"),
   ("Play a keyboard for everyone in the session. The notes run through the track’s plugin on each person’s own computer, and lost notes are put right automatically.", "Für alle in der Session auf dem Keyboard spielen. Die Noten laufen bei jeder Person durch das Plugin der Spur auf dem eigenen Rechner, verlorene Noten werden automatisch korrigiert.", "Играй на клавиатуре сразу для всей сессии. Ноты идут через плагин дорожки на компьютере каждого, а потерянные ноты исправляются сами.", "Грайте на клавіатурі одразу для всієї сесії. Ноти йдуть через плагін доріжки на комп’ютері кожного, а втрачені ноти виправляються самі.")),
  (("Remote tracks", "Remote-Spuren", "Remote-дорожки", "Remote-доріжки"),
@@ -188,6 +190,12 @@ F = [
   ("Voice, edits and transport get the bandwidth they need, files take the rest. FILES SYNC PRIORITY MODE turns that around.", "Sprache, Bearbeitung und Transport bekommen die nötige Bandbreite, Dateien den Rest. FILES SYNC PRIORITY MODE dreht das um.", "Голос, правки и транспорт получают нужную скорость, файлы идут на остатке. FILES SYNC PRIORITY MODE меняет порядок.", "Голос, правки й транспорт отримують потрібну швидкість, файли йдуть на залишку. FILES SYNC PRIORITY MODE змінює порядок.")),
  (("Weak connections", "Schwache Verbindungen", "Слабая связь", "Слабкий зв’язок"),
   ("After a break TORCH comes back by itself, catches up on edits and continues files from the same place.", "Nach einer Unterbrechung verbindet sich TORCH von selbst neu, holt Bearbeitungen nach und setzt Dateien an derselben Stelle fort.", "После обрыва TORCH возвращается сам, догоняет правки и продолжает файлы с того же места.", "Після обриву TORCH повертається сам, наздоганяє правки й продовжує файли з того самого місця.")),
+ (("From everyone at once", "Von allen gleichzeitig", "Сразу от всех", "Одразу від усіх"),
+  ("Large files arrive in pieces from everyone who already has them, and every file is checked at the end.", "Große Dateien kommen in Teilen von allen, die sie schon haben, und jede Datei wird am Ende geprüft.", "Большие файлы приходят частями от всех, у кого они уже есть, и в конце каждый файл проверяется.", "Великі файли надходять частинами від усіх, у кого вони вже є, і наприкінці кожен файл перевіряється.")),
+ (("Connection check", "Verbindungstest", "Проверка связи", "Перевірка зв’язку"),
+  ("Before the session you see everyone’s ping, speed, sound card and input signal.", "Vor der Session siehst du Ping, Geschwindigkeit, Audio-Interface und Eingangssignal aller Beteiligten.", "До сессии видно пинг, скорость, звуковую карту и сигнал на входе у каждого.", "До сесії видно пінг, швидкість, звукову карту й сигнал на вході в кожного.")),
+ (("From another TORCH project", "Aus einem anderen TORCH-Projekt", "Из другого проекта TORCH", "З іншого проєкту TORCH"),
+  ("Take over chosen tracks: clips, plugins, mix or automation, each separately.", "Gewählte Spuren übernehmen: Clips, Plugins, Mix oder Automation, jeweils einzeln.", "Забери нужные дорожки: клипы, плагины, микс или автоматизацию, каждое по отдельности.", "Заберіть потрібні доріжки: кліпи, плагіни, мікс або автоматизацію, кожне окремо.")),
  (("Autosave", "Autosave", "Автосохранение", "Автозбереження"),
   ("The last 20 states are kept. Going back to one is an ordinary step that can itself be undone.", "Die letzten 20 Stände bleiben erhalten. Die Rückkehr zu einem davon ist ein normaler Schritt, der sich rückgängig machen lässt.", "Хранятся последние 20 состояний. Возврат к любому из них обычный шаг, который тоже можно отменить.", "Зберігаються останні 20 станів. Повернення до будь-якого з них звичайний крок, який теж можна скасувати.")),
  (("Compact audio", "Kompaktes Audio", "Компактный звук", "Компактний звук"),
@@ -206,26 +214,62 @@ F = [
 # The video chat: heading, introduction, then cards (tag, title, text)
 VIDEO = {
 "en": ("Video chat inside the project", "Press <b>SHARE VIDEO</b>, and the others see your camera or your screen. No separate call is needed.", [
- ("Camera and screen", "Two pictures at once", "Up to two people can show their camera or screen at the same time. A screen is shared in 1080p or 720p at 24 pictures a second. Voice and text chat are in the same panel."),
+ ("Camera and screen", "Everyone can be on screen", "Everybody in the session can switch on video, each with up to two pictures, such as camera and screen. A screen goes out in up to 1080p, with up to 30 pictures a second. Voice and text chat are in the same panel."),
  ("Windows", "Put it where you need it", "<b>WINDOW</b> or dragging takes a picture out of the chat into its own window. A double-click makes it full screen."),
  ("Weak connection", "Sound comes first", "On a weak line the picture gets smaller and less frequent by itself, so voice and edits keep going. Video is not recorded anywhere.")]),
 "de": ("Videochat direkt im Projekt", "Mit <b>SHARE VIDEO</b> sehen die anderen deine Kamera oder deinen Bildschirm. Ein zusätzlicher Videoanruf ist nicht nötig.", [
- ("Kamera und Bildschirm", "Zwei Bilder gleichzeitig", "Bis zu zwei Personen können gleichzeitig Kamera oder Bildschirm zeigen. Der Bildschirm läuft in 1080p oder 720p mit 24 Bildern pro Sekunde. Sprach- und Textchat sind im selben Bereich."),
+ ("Kamera und Bildschirm", "Alle können im Bild sein", "Alle in der Session können Video einschalten, jede Person mit bis zu zwei Bildern, zum Beispiel Kamera und Bildschirm. Der Bildschirm läuft in bis zu 1080p mit bis zu 30 Bildern pro Sekunde. Sprach- und Textchat sind im selben Bereich."),
  ("Fenster", "Das Bild dorthin, wo es passt", "<b>WINDOW</b> oder Ziehen holt ein Bild aus dem Chat in ein eigenes Fenster. Ein Doppelklick schaltet auf Vollbild."),
  ("Schwache Verbindung", "Der Ton hat Vorrang", "Bei schwacher Leitung wird das Bild von selbst kleiner und seltener, damit Sprache und Bearbeitung weiterlaufen. Video wird nirgends aufgezeichnet.")]),
 "ru": ("Видеочат прямо в проекте", "Нажми <b>SHARE VIDEO</b>, и остальные увидят твою камеру или экран. Отдельный созвон не нужен.", [
- ("Камера и экран", "Две картинки сразу", "Показывать камеру или экран могут до двух человек одновременно. Экран идёт в 1080p или 720p, 24 кадра в секунду. Голос и текстовый чат в той же панели."),
+ ("Камера и экран", "В кадре могут быть все", "Видео может включить каждый в сессии, у каждого до двух картинок сразу, например камера и экран. Экран идёт до 1080p и до 30 кадров в секунду. Голос и текстовый чат в той же панели."),
  ("Окна", "Картинка там, где удобно", "Кнопкой <b>WINDOW</b> или мышью вытащи картинку из чата в отдельное окно. Двойной щелчок развернёт её на весь экран."),
  ("Слабая связь", "Сначала звук", "На слабом канале картинка сама становится меньше и реже, чтобы голос и правки шли дальше. Видео нигде не записывается.")]),
 "uk": ("Відеочат просто в проєкті", "Натисніть <b>SHARE VIDEO</b>, і решта побачить вашу камеру або екран. Окремий дзвінок не потрібен.", [
- ("Камера й екран", "Дві картинки одразу", "Показувати камеру або екран можуть до двох людей одночасно. Екран іде в 1080p або 720p, 24 кадри на секунду. Голос і текстовий чат у тій самій панелі."),
+ ("Камера й екран", "У кадрі можуть бути всі", "Відео може ввімкнути кожен у сесії, у кожного до двох картинок одразу, наприклад камера й екран. Екран іде до 1080p і до 30 кадрів на секунду. Голос і текстовий чат у тій самій панелі."),
  ("Вікна", "Картинка там, де зручно", "Кнопкою <b>WINDOW</b> або мишею витягніть картинку з чату в окреме вікно. Подвійне клацання розгорне її на весь екран."),
  ("Слабкий зв’язок", "Спершу звук", "На слабкому каналі картинка сама стає меншою й рідшою, щоб голос і правки йшли далі. Відео ніде не записується.")]),
 }
 
+# The assistant: navigation label, heading, introduction, then cards (tag, title, text)
+AI = {
+"en": ("AI", "AI that works inside your project", "Type a request or say it. TORCH carries it out in the project, shows every action, and one Ctrl+Z takes the whole request back.", [
+ ("Voice or text", "“Vocal down 3 dB”", "“Loop bars 9 to 17”, “put a compressor on the bass”. Press <b>TALK</b> and speak: Whisper recognises speech on your own computer."),
+ ("The whole desk", "Tracks, mixer, plugins", "It sets tempo, markers, volume, pan and sends, finds plugins and turns their knobs, draws automation, edits clips, freezes tracks and renders."),
+ ("Notes and samples", "It writes parts and fixes them", "It reads and changes the notes that are there, writes MIDI, pitch bend and controllers, loads samples onto Rack pads and keeps tracks as templates."),
+ ("Measuring", "“How loud is the chorus?”", "It measures loudness, true peak and spectrum of the mix, of single tracks or of the selected clips, and answers in numbers."),
+ ("Your choice of model", "Local or in the cloud", "A local model in LM Studio, Claude Code with your Claude subscription, ChatGPT or Claude with an API key, or any server with an OpenAI-compatible API."),
+ ("MCP", "Open to other AI programs", "Claude Code and other programs on the same computer can control TORCH with the same commands. This is off until you allow it, and needs a key."),
+ ]),
+"de": ("KI", "KI, die direkt im Projekt arbeitet", "Anfrage tippen oder sprechen. TORCH führt sie im Projekt aus, zeigt jeden Schritt, und ein Strg+Z nimmt die ganze Anfrage zurück.", [
+ ("Sprache oder Text", "„Gesang 3 dB leiser“", "„Takte 9 bis 17 loopen“, „Kompressor auf den Bass“. <b>TALK</b> drücken und sprechen: Whisper erkennt die Sprache auf dem eigenen Rechner."),
+ ("Das ganze Pult", "Spuren, Mixer, Plugins", "Sie setzt Tempo, Marker, Lautstärke, Panorama und Sends, findet Plugins und dreht an ihren Reglern, zeichnet Automation, bearbeitet Clips, friert Spuren ein und rendert."),
+ ("Noten und Samples", "Schreibt Parts und korrigiert sie", "Sie liest und ändert vorhandene Noten, schreibt MIDI, Pitch Bend und Controller, legt Samples auf Rack-Pads und speichert Spuren als Vorlagen."),
+ ("Messen", "„Wie laut ist der Refrain?“", "Sie misst Lautheit, True Peak und Spektrum des Mixes, einzelner Spuren oder der gewählten Clips und antwortet mit Zahlen."),
+ ("Freie Modellwahl", "Lokal oder in der Cloud", "Ein lokales Modell in LM Studio, Claude Code mit deinem Claude-Abo, ChatGPT oder Claude mit API-Schlüssel oder ein Server mit OpenAI-kompatibler API."),
+ ("MCP", "Offen für andere KI-Programme", "Claude Code und andere Programme auf demselben Rechner können TORCH mit denselben Befehlen steuern. Das ist aus, bis du es erlaubst, und braucht einen Schlüssel."),
+ ]),
+"ru": ("ИИ", "ИИ, который работает прямо в проекте", "Напиши или скажи, что сделать. TORCH выполнит это в проекте, покажет каждое действие, и один Ctrl+Z вернёт весь запрос назад.", [
+ ("Голосом или текстом", "«Вокал тише на 3 дБ»", "«Петля с 9 по 17 такт», «поставь компрессор на бас». Нажми <b>TALK</b> и говори: речь распознаёт Whisper на твоём компьютере."),
+ ("Весь пульт", "Дорожки, микшер, плагины", "Ставит темп, маркеры, громкость, панораму и посылы, находит плагины и крутит их ручки, рисует автоматизацию, правит клипы, замораживает дорожки и рендерит."),
+ ("Ноты и сэмплы", "Пишет партии и правит их", "Видит и меняет готовые ноты, пишет MIDI, pitch bend и контроллеры, раскладывает сэмплы по пэдам Rack и сохраняет дорожки как шаблоны."),
+ ("Измерения", "«Насколько громкий припев?»", "Измеряет громкость, true peak и спектр микса, отдельных дорожек или выделенных клипов и отвечает цифрами."),
+ ("Модель на выбор", "Локально или в облаке", "Локальная модель в LM Studio, Claude Code по подписке Claude, ChatGPT или Claude по ключу API либо любой сервер с API как у OpenAI."),
+ ("MCP", "Открыт для других программ с ИИ", "Claude Code и другие программы на том же компьютере могут управлять TORCH теми же командами. Это выключено, пока ты не разрешишь, и нужен ключ."),
+ ]),
+"uk": ("ШІ", "ШІ, який працює просто в проєкті", "Напишіть або скажіть, що зробити. TORCH виконає це в проєкті, покаже кожну дію, і один Ctrl+Z поверне весь запит назад.", [
+ ("Голосом або текстом", "«Вокал тихіше на 3 дБ»", "«Петля з 9 до 17 такту», «постав компресор на бас». Натисніть <b>TALK</b> і говоріть: мовлення розпізнає Whisper на вашому комп’ютері."),
+ ("Увесь пульт", "Доріжки, мікшер, плагіни", "Ставить темп, маркери, гучність, панораму й посили, знаходить плагіни та крутить їхні ручки, малює автоматизацію, править кліпи, заморожує доріжки й рендерить."),
+ ("Ноти й семпли", "Пише партії та править їх", "Бачить і змінює готові ноти, пише MIDI, pitch bend і контролери, розкладає семпли по педах Rack і зберігає доріжки як шаблони."),
+ ("Вимірювання", "«Наскільки гучний приспів?»", "Вимірює гучність, true peak і спектр міксу, окремих доріжок або виділених кліпів і відповідає цифрами."),
+ ("Модель на вибір", "Локально або в хмарі", "Локальна модель у LM Studio, Claude Code за підпискою Claude, ChatGPT чи Claude за ключем API або будь-який сервер з API як в OpenAI."),
+ ("MCP", "Відкритий для інших програм із ШІ", "Claude Code та інші програми на тому самому комп’ютері можуть керувати TORCH тими самими командами. Це вимкнено, доки ви не дозволите, і потрібен ключ."),
+ ]),
+}
+
 # The new layout (cards and accordions). A language gets it as soon as it has an entry here.
 NEW = {"ru": {
-"nav": [("why", "Фишки"), ("together", "Вместе"), ("features", "Всё остальное"), ("start", "Установка")],
+"nav": [("why", "Фишки"), ("together", "Вместе"), ("ai", "ИИ"), ("features", "Всё остальное"), ("start", "Установка")],
 "badge": "Open Source (GPLv3) • Windows 64-bit • v0.36.6, предрелиз",
 "download": "Скачать TORCH 0.36.6",
 "meta": "Без VPN и проброса портов. Распаковал и погнал.",
@@ -245,7 +289,7 @@ NEW = {"ru": {
 "acc": [
  ("edit", "Монтаж, Warp, MIDI и привычные хоткеи", ["Один умный курсор для всего, карандаш по волне до сэмплов и 6-полосный EQ прямо на каждом клипе.", "Warp с определением темпа и 3 режимами растяжения, MIDI-редактор и ARA 2 (Melodyne).", "Готовые раскладки клавиш из Pro Tools, Reaper, Studio One, FL Studio и Ableton Live."], [2]),
  ("live", "Голос, видео и живое MIDI по сети", ["Встроенный голосовой чат с нейросетевым шумодавом: работает локально и не лезет в дорожки.", "Текстовый чат с картинками и файлами хранится прямо в проекте, плюс показ экрана или камеры.", "Живое MIDI: играй на клавиатуре сразу для всей сессии, потерянные ноты чинятся сами."], [5, 0, 1]),
- ("mix", "Сведение, плагины и файлы", ["Папки-шины, посылы, автоматизация и рендер с нормализацией по LUFS или пику.", "VST3 и ARA 2, freeze и компенсация задержки.", "Плагин для TouchDesigner: звук, ноты, такт и микшер каждой дорожки прямо в визуал.", "Одна папка на проект, автосохранения и докачка файлов после обрыва."], [3, 4, 6, 7]),
+ ("mix", "Сведение, плагины и файлы", ["Папки-шины, посылы, автоматизация и рендер с замером LUFS и true peak.", "VST3 и ARA 2, freeze и компенсация задержки.", "Плагин для TouchDesigner: звук, ноты, такт и микшер каждой дорожки прямо в визуал.", "Одна папка на проект, автосохранения и докачка файлов после обрыва."], [3, 4, 6, 7]),
 ],
 "connect": "Как устроено соединение",
 "import": "Импорт проектов из других DAW",
@@ -260,16 +304,16 @@ ACC = {
 "en": [
  ("Editing, Warp, MIDI and familiar keys", ["One smart cursor, a pencil that goes down to single samples, and a six-band EQ on every clip.", "Warp with tempo detection and three stretch modes, a MIDI editor and ARA 2 (hello, Melodyne).", "Keys like in Pro Tools, Reaper, Studio One, FL Studio or Ableton Live. Your fingers can stay as they are."]),
  ("Voice, video and live MIDI over the wire", ["Voice chat with local neural noise removal. It stays out of your tracks.", "Text chat with pictures and files that lives in the project, plus screen or camera sharing.", "Play your keys for the whole session. Lost notes fix themselves."]),
- ("Mixing, plugins and files", ["Folder buses, sends, automation and renders to a LUFS or peak target.", "VST3 and ARA 2, freeze and delay compensation.", "A TouchDesigner plugin: sound, notes, bar and mixer of every track, straight into your visuals.", "One folder per project, autosaves, and transfers that pick up after a dropout."]),
+ ("Mixing, plugins and files", ["Folder buses, sends, automation, and renders that tell you LUFS and true peak.", "VST3 and ARA 2, freeze and delay compensation.", "A TouchDesigner plugin: sound, notes, bar and mixer of every track, straight into your visuals.", "One folder per project, autosaves, and transfers that pick up after a dropout."]),
 ],
 "de": [
  ("Schnitt, Warp, MIDI und vertraute Tasten", ["Ein Cursor für alles, ein Stift bis auf Sample-Ebene und ein 6-Band-EQ auf jedem Clip.", "Warp mit Tempoerkennung und drei Stretch-Modi, MIDI-Editor und ARA 2 (Melodyne).", "Tastaturbelegungen nach Pro Tools, Reaper, Studio One, FL Studio und Ableton Live."]),
  ("Sprache, Video und Live-MIDI übers Netz", ["Sprachchat mit lokaler Rauschunterdrückung. In den Spuren landet davon nichts.", "Textchat mit Bildern und Dateien, gespeichert im Projekt, dazu Bildschirm- oder Kamerafreigabe.", "Live-MIDI für die ganze Session. Verlorene Noten werden automatisch korrigiert."]),
- ("Mischen, Plugins und Dateien", ["Ordner als Busse, Sends, Automation und Rendern auf einen LUFS- oder Peak-Zielwert.", "VST3 und ARA 2, Freeze und Latenzausgleich.", "Ein Plugin für TouchDesigner: Klang, Noten, Takt und Mixer jeder Spur, direkt in die Visuals.", "Ein Ordner pro Projekt, Autosave und Übertragungen, die nach einem Abbruch weiterlaufen."]),
+ ("Mischen, Plugins und Dateien", ["Ordner als Busse, Sends, Automation und Rendern mit Anzeige von LUFS und True Peak.", "VST3 und ARA 2, Freeze und Latenzausgleich.", "Ein Plugin für TouchDesigner: Klang, Noten, Takt und Mixer jeder Spur, direkt in die Visuals.", "Ein Ordner pro Projekt, Autosave und Übertragungen, die nach einem Abbruch weiterlaufen."]),
 ],
 "uk": [
  ("Монтаж, Warp, MIDI та звичні клавіші", ["Один розумний курсор для всього, олівець по хвилі аж до семплів і 6-смуговий EQ на кожному кліпі.", "Warp із визначенням темпу та трьома режимами розтягування, MIDI-редактор і ARA 2 (Melodyne).", "Розкладки клавіш як у Pro Tools, Reaper, Studio One, FL Studio та Ableton Live."]),
  ("Голос, відео та живе MIDI мережею", ["Голосовий чат із нейромережевим шумодавом: працює локально й у доріжки не лізе.", "Текстовий чат із картинками та файлами зберігається в проєкті, плюс показ екрана або камери.", "Живе MIDI: грай на клавіатурі одразу для всієї сесії, загублені ноти лагодяться самі."]),
- ("Зведення, плагіни та файли", ["Папки-шини, посили, автоматизація й рендер із нормалізацією за LUFS або піком.", "VST3 і ARA 2, freeze та компенсація затримки.", "Плагін для TouchDesigner: звук, ноти, такт і мікшер кожної доріжки прямо у візуал.", "Одна папка на проєкт, автозбереження й довантаження файлів після обриву."]),
+ ("Зведення, плагіни та файли", ["Папки-шини, посили, автоматизація й рендер із виміром LUFS і true peak.", "VST3 і ARA 2, freeze та компенсація затримки.", "Плагін для TouchDesigner: звук, ноти, такт і мікшер кожної доріжки прямо у візуал.", "Одна папка на проєкт, автозбереження й довантаження файлів після обриву."]),
 ],
 }

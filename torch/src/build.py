@@ -1,7 +1,7 @@
 """Writes torch/index.html (English) and torch/{de,ru,uk}/index.html. Run: python3 torch/src/build.py"""
 import html, pathlib, re, sys
 sys.dont_write_bytecode = True
-from texts import T, F, LANGS, NEW, ACC, VIDEO
+from texts import T, F, LANGS, NEW, ACC, VIDEO, AI
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://neurosound9.github.io/torch/"
 REPO = "https://github.com/neurosound9/Torch"
@@ -43,6 +43,9 @@ def page(n):
     vh, vp, vc = VIDEO[code]
     together += f'''
 <section id="video"><div class="w"><h2>{vh}</h2><p class="intro">{vp}</p><div class="cards">{"".join(f'<article class="card"><p class="tag">{a_}</p><h3>{h}</h3><p>{p}</p></article>' for a_, h, p in vc)}</div></div></section>'''
+    _, vh, vp, vc = AI[code]
+    together += f'''
+<section id="ai"><div class="w"><h2>{vh}</h2><p class="intro">{vp}</p><div class="cards">{"".join(f'<article class="card"><p class="tag">{a_}</p><h3>{h}</h3><p>{p}</p></article>' for a_, h, p in vc)}</div></div></section>'''
     shot = f'''<div class="w"><figure class="shot"><a href="{base}img/edit-mixer.webp"><picture><source media="(max-width:600px)" srcset="{base}img/edit-mixer-phone.webp" width="1000" height="1160"><img src="{base}img/edit-mixer-1600.webp" srcset="{base}img/edit-mixer-1600.webp 1600w, {base}img/edit-mixer.webp 3200w" sizes="(max-width:1120px) 100vw, 1076px" width="3200" height="2320" alt="{a("shotalt")}"></picture></a><figcaption>{t["shotcap"]}</figcaption></figure></div>'''
     if w:
         nav = w["nav"]
@@ -62,7 +65,7 @@ def page(n):
 {acc("know", w["know"], "<ul>" + li(("s_3", "s_need4", "s_know1", "s_know3", "s_know4")) + "</ul>")}
 {cta(w["download"])}</div></section>'''
     else:
-        nav = [(k, t["n_" + k]) for k in ("together", "connect", "features", "import", "start")]
+        nav = [(k, AI[code][0] if k == "ai" else t["n_" + k]) for k in ("together", "ai", "connect", "features", "import", "start")]
         hero = f'''<div><h1>{t["h1"]}</h1>
 <p class="lead">{t["lead"]}</p>
 {cta(t["download"])}
